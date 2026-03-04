@@ -1,0 +1,3 @@
+# Place customer avatar images here (e.g. maria.jpg, liis.jpg).
+# Then set the 'image' key in front-page.php for each testimonial, e.g.:
+# 'image' => get_stylesheet_directory_uri() . '/assets/images/testimonials/maria.jpg',

@@ -1,0 +1,512 @@
+/* Modern Payment Page Design */
+:root {
+    --color-bg: #f9f8f6;
+    --color-card: #ffffff;
+    --color-text: #1a1a1a;
+    --color-text-light: #666666;
+    --color-accent: #bfa068;
+    /* Luxury gold/beige */
+    --color-accent-hover: #a88b55;
+    --color-border: #e6e6e6;
+    --color-success: #4caf50;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.08);
+    --radius-lg: 16px;
+    --radius-md: 8px;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+body.woocommerce-checkout {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+
+/* Layout */
+.modern-payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+@media (max-width: 900px) {
+    .modern-payment-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Sections */
+.checkout-section-modern {
+    background: var(--color-card);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.checkout-section-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Typography */
+.modern-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 15px;
+}
+
+/* Form Styles */
+.form-row {
+    position: relative;
+    margin-bottom: 20px;
+    padding: 0;
+}
+
+.form-row input.input-text,
+.form-row textarea {
+    width: 100%;
+    padding: 16px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: #fafafa;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-row input.input-text:focus,
+.form-row textarea:focus {
+    background: #fff;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(191, 160, 104, 0.1);
+}
+
+.form-row label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 500;
+}
+
+.form-row-first,
+.form-row-last {
+    width: 48%;
+    float: left;
+    clear: none;
+}
+
+.form-row-last {
+    float: right;
+}
+
+.form-row-wide {
+    width: 100%;
+    clear: both;
+}
+
+/* Clearfix for floats if not using grid/flex for these specific rows */
+.form-row::after,
+.woocommerce-billing-fields__field-wrapper::after,
+.woocommerce-shipping-fields__field-wrapper::after,
+.woocommerce-address-fields__field-wrapper::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Floating Label Animation Support (optional if script adds classes) */
+.form-row.has-float-label label {
+    position: absolute;
+    left: 14px;
+    top: 18px;
+    pointer-events: none;
+    transition: 0.2s ease all;
+    background: transparent;
+}
+
+.form-row.has-float-label.is-active label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.75rem;
+    background: var(--color-card);
+    padding: 0 4px;
+    color: var(--color-accent);
+}
+
+/* Payment Methods */
+#payment {
+    background: transparent !important;
+    border-radius: 0;
+}
+
+.wc_payment_methods {
+    padding: 0 !important;
+    border-bottom: none !important;
+    list-style: none inside;
+    margin: 0;
+}
+
+.wc_payment_methods li.wc_payment_method {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.wc_payment_methods li.wc_payment_method:hover {
+    border-color: #ccc;
+}
+
+.wc_payment_methods li.wc_payment_method input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Custom Radio Circle */
+.wc_payment_methods li.wc_payment_method label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-right: 15px;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+}
+
+.wc_payment_methods li.wc_payment_method input[type="radio"]:checked+label::before {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    box-shadow: inset 0 0 0 4px #fff;
+}
+
+.wc_payment_methods li.wc_payment_method label {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0;
+    cursor: pointer;
+    width: 100%;
+}
+
+.payment_box {
+    margin-top: 15px !important;
+    padding: 20px !important;
+    background: #fafafa !important;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    position: relative;
+}
+
+.payment_box::before {
+    display: none !important;
+    /* Hide standard arrow */
+}
+
+/* Credit Card Form Customization */
+.wc-credit-card-form-card-number,
+.wc-credit-card-form-card-expiry,
+.wc-credit-card-form-card-cvc {
+    background-image: none !important;
+    /* Remove default icons if any */
+}
+
+/* Order Summary (Right Column) */
+.order-summary-modern {
+    position: sticky;
+    top: 40px;
+}
+
+.order-summary-card {
+    background: var(--color-card);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.product-review-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.product-review-item:last-child {
+    border-bottom: none;
+}
+
+.product-review-img {
+    width: 70px;
+    height: 70px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    margin-right: 15px;
+    border: 1px solid var(--color-border);
+}
+
+.product-review-details h4 {
+    margin: 0 0 5px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.product-review-price {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.checkout-totals-modern {
+    margin-top: 20px;
+}
+
+.checkout-totals-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: var(--color-text-light);
+}
+
+.checkout-totals-row.total-row {
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--color-border);
+}
+
+/* Button */
+#place_order {
+    background: linear-gradient(135deg, var(--color-accent) 0%, #a88b55 100%);
+    color: #fff;
+    border: none;
+    padding: 18px 30px;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(168, 139, 85, 0.3);
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+#place_order:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(168, 139, 85, 0.4);
+}
+
+#place_order::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+#place_order:hover::after {
+    left: 100%;
+}
+
+/* Trust Badges */
+.trust-badges-modern {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+    color: #999;
+}
+
+.trust-badge-modern {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.trust-badge-modern svg {
+    margin-right: 6px;
+}
+
+/* Order Received Page */
+.woocommerce-order {
+    max-width: 800px;
+    margin: 60px auto;
+    background: var(--color-card);
+    padding: 60px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.woocommerce-notice--success {
+    color: var(--color-success);
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    margin-bottom: 40px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.woocommerce-notice--success::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 60px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234caf50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 11.08V12a10 10 0 1 1-5.93-9.14'%3E%3C/path%3E%3Cpolyline points='22 4 12 14.01 9 11.01'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    margin-bottom: 5px;
+    animation: scaleCheck 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes scaleCheck {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.woocommerce-order-overview {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    padding: 30px 0;
+    margin: 0 0 40px;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.woocommerce-order-overview li {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.woocommerce-order-overview li strong {
+    color: var(--color-text);
+    font-size: 1.1rem;
+    text-transform: none;
+    font-weight: 700;
+}
+
+.woocommerce-order-details {
+    text-align: left;
+    margin-top: 50px;
+}
+
+.woocommerce-order-details__title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 10px;
+}
+
+.woocommerce-table--order-details {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.woocommerce-table--order-details th,
+.woocommerce-table--order-details td {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.woocommerce-table--order-details th {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.woocommerce-table--order-details td {
+    color: var(--color-text-light);
+}
+
+.woocommerce-table--order-details tfoot th {
+    text-align: right;
+    padding-right: 20px;
+}
+
+.woocommerce-table--order-details tfoot td {
+    text-align: right;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .woocommerce-order {
+        padding: 30px 20px;
+        margin: 20px 10px;
+    }
+
+    .woocommerce-order-overview {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .woocommerce-order-overview li {
+        text-align: center;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+    }
+
+    .woocommerce-order-overview li:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+}
